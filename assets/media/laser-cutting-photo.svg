@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680">
+  <defs>
+    <!-- Honeycomb laser-cutter bed pattern -->
+    <pattern id="honeycomb" width="28" height="48.5" patternUnits="userSpaceOnUse">
+      <polygon points="14,1 27,8.5 27,23.5 14,31 1,23.5 1,8.5" fill="#11161f" stroke="#283244" stroke-width="1.3"/>
+      <polygon points="28,25.25 41,32.75 41,47.75 28,55.25 15,47.75 15,32.75" fill="#11161f" stroke="#283244" stroke-width="1.3"/>
+      <polygon points="0,25.25 13,32.75 13,47.75 0,55.25 -13,47.75 -13,32.75" fill="#11161f" stroke="#283244" stroke-width="1.3"/>
+    </pattern>
+
+    <!-- Acrylic sheen -->
+    <linearGradient id="acrylicGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="45%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+
+    <linearGradient id="sheetGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172030"/>
+      <stop offset="100%" stop-color="#0c121d"/>
+    </linearGradient>
+
+    <radialGradient id="laserGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#fde047" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#f97316" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="partShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="4" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- Metal Honeycomb Laser Bed -->
+  <rect width="1100" height="680" fill="#0b0f17"/>
+  <rect x="20" y="20" width="1060" height="640" rx="14" fill="url(#honeycomb)" stroke="#334155" stroke-width="2"/>
+
+  <!-- Top Steel Ruler / Bed Guide -->
+  <rect x="44" y="34" width="1012" height="28" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <g stroke="#94a3b8" stroke-width="1" font-family="monospace" font-size="10" fill="#cbd5e1">
+    <line x1="80" y1="34" x2="80" y2="48"/><text x="84" y="54">0 mm</text>
+    <line x1="180" y1="34" x2="180" y2="48"/><text x="184" y="54">30</text>
+    <line x1="280" y1="34" x2="280" y2="48"/><text x="284" y="54">60</text>
+    <line x1="380" y1="34" x2="380" y2="48"/><text x="384" y="54">90</text>
+    <line x1="480" y1="34" x2="480" y2="48"/><text x="484" y="54">120</text>
+    <line x1="580" y1="34" x2="580" y2="48"/><text x="584" y="54">150</text>
+    <line x1="680" y1="34" x2="680" y2="48"/><text x="684" y="54">180</text>
+    <line x1="780" y1="34" x2="780" y2="48"/><text x="784" y="54">210</text>
+    <line x1="880" y1="34" x2="880" y2="48"/><text x="884" y="54">240</text>
+    <line x1="980" y1="34" x2="980" y2="48"/><text x="984" y="54">270 mm</text>
+  </g>
+
+  <!-- 3mm Black Acrylic Sheet Stock -->
+  <rect x="75" y="85" width="950" height="530" rx="10" fill="url(#sheetGrad)" stroke="#334155" stroke-width="2" filter="url(#partShadow)"/>
+  <text x="96" y="114" fill="#64748b" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600">STOCK: 3.0 mm Matte Black Acrylic / Birch Plywood Sheet (300 × 200 mm)</text>
+
+  <!-- PART 1: Main Micromouse Chassis Baseplate (faithful to CAD silhouette: wide rounded front & rear wings + narrow waist wheel cutouts) -->
+  <g transform="translate(115, 138)" filter="url(#partShadow)">
+    <path d="
+      M 30,20
+      Q 30,0 55,0
+      L 245,0
+      Q 270,0 270,20
+      L 270,58
+      Q 270,75 250,75
+      L 215,75
+      Q 203,75 203,88
+      L 203,262
+      Q 203,275 215,275
+      L 250,275
+      Q 270,275 270,292
+      L 270,350
+      Q 270,375 245,375
+      L 55,375
+      Q 30,375 30,350
+      L 30,292
+      Q 30,275 50,275
+      L 85,275
+      Q 97,275 97,262
+      L 97,88
+      Q 97,75 85,75
+      L 50,75
+      Q 30,75 30,58 Z"
+      fill="url(#acrylicGrad)" stroke="#f97316" stroke-width="2.2"/>
+
+    <!-- Front Bumper Sensor Bracket Holes -->
+    <circle cx="62" cy="36" r="7" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+    <circle cx="238" cy="36" r="7" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+    <!-- SG90 Servo Cutout -->
+    <rect x="131" y="24" width="38" height="22" rx="3" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+
+    <!-- Arduino Uno M3 Standoff Holes -->
+    <circle cx="115" cy="115" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="185" cy="115" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="115" cy="185" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="185" cy="185" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+
+    <!-- Wire Routing Slots -->
+    <rect x="116" y="138" width="12" height="32" rx="4" fill="#0b0f17" stroke="#fb923c" stroke-width="1.4"/>
+    <rect x="172" y="138" width="12" height="32" rx="4" fill="#0b0f17" stroke="#fb923c" stroke-width="1.4"/>
+
+    <!-- L298N Motor Driver Standoff Holes -->
+    <circle cx="122" cy="212" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="178" cy="212" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="122" cy="260" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="178" cy="260" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+
+    <!-- Rear Battery / Switch Slots & Caster Hole -->
+    <rect x="78" y="302" width="14" height="34" rx="4" fill="#0b0f17" stroke="#fb923c" stroke-width="1.4"/>
+    <rect x="208" y="302" width="14" height="34" rx="4" fill="#0b0f17" stroke="#fb923c" stroke-width="1.4"/>
+    <circle cx="150" cy="346" r="6" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.4"/>
+
+    <!-- Engraved Labels -->
+    <text x="150" y="64" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="11">FRONT BUMPER + SERVO</text>
+    <text x="150" y="324" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="11">REAR BATTERY + CASTER</text>
+
+    <!-- Wheel Bay Callouts -->
+    <rect x="-4" y="112" width="84" height="130" rx="8" fill="none" stroke="#38bdf8" stroke-dasharray="5 4" stroke-width="1.2" opacity="0.75"/>
+    <text x="38" y="180" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="11" font-weight="600">LEFT WHEEL</text>
+    <rect x="220" y="112" width="84" height="130" rx="8" fill="none" stroke="#38bdf8" stroke-dasharray="5 4" stroke-width="1.2" opacity="0.75"/>
+    <text x="262" y="180" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="11" font-weight="600">RIGHT WHEEL</text>
+  </g>
+
+  <!-- PART 2: Top Controller & Driver Deck Plate -->
+  <g transform="translate(470, 145)" filter="url(#partShadow)">
+    <rect x="0" y="0" width="210" height="175" rx="16" fill="url(#acrylicGrad)" stroke="#f97316" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="186" cy="24" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="24" cy="151" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="186" cy="151" r="4.5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <!-- Wire pass-through -->
+    <rect x="65" y="68" width="80" height="34" rx="8" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="105" y="128" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13" font-weight="600">Upper Electronics Deck</text>
+    <text x="105" y="146" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="11">Arduino Uno + L298N Mount</text>
+  </g>
+
+  <!-- PART 3: HC-SR04 Ultrasonic Front Sensor Bracket -->
+  <g transform="translate(725, 145)" filter="url(#partShadow)">
+    <rect x="0" y="0" width="250" height="125" rx="14" fill="url(#acrylicGrad)" stroke="#f97316" stroke-width="2.2"/>
+    <circle cx="72" cy="54" r="24" fill="#0b0f17" stroke="#fb923c" stroke-width="1.8"/>
+    <circle cx="178" cy="54" r="24" fill="#0b0f17" stroke="#fb923c" stroke-width="1.8"/>
+    <circle cx="22" cy="103" r="5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="228" cy="103" r="5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="125" y="106" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="600">HC-SR04 Front Bracket</text>
+  </g>
+
+  <!-- PART 4 & 5: Left & Right BO Motor Mount Brackets -->
+  <g transform="translate(470, 355)" filter="url(#partShadow)">
+    <rect x="0" y="0" width="210" height="92" rx="12" fill="url(#acrylicGrad)" stroke="#f97316" stroke-width="2.2"/>
+    <circle cx="32" cy="46" r="10" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+    <circle cx="88" cy="26" r="4" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.2"/>
+    <circle cx="88" cy="66" r="4" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="135" y="22" width="54" height="48" rx="6" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="105" y="114" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" font-weight="600">BO Motor Bracket (Left ×1)</text>
+  </g>
+
+  <g transform="translate(725, 355)" filter="url(#partShadow)">
+    <rect x="0" y="0" width="210" height="92" rx="12" fill="url(#acrylicGrad)" stroke="#f97316" stroke-width="2.2"/>
+    <circle cx="178" cy="46" r="10" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+    <circle cx="122" cy="26" r="4" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.2"/>
+    <circle cx="122" cy="66" r="4" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="21" y="22" width="54" height="48" rx="6" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="105" y="114" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" font-weight="600">BO Motor Bracket (Right ×1)</text>
+  </g>
+
+  <!-- PART 6: Rear Switch & Battery Strap Plate -->
+  <g transform="translate(470, 500)" filter="url(#partShadow)">
+    <rect x="0" y="0" width="210" height="78" rx="12" fill="url(#acrylicGrad)" stroke="#f97316" stroke-width="2.2"/>
+    <rect x="30" y="22" width="44" height="34" rx="4" fill="#0b0f17" stroke="#fb923c" stroke-width="1.5"/>
+    <circle cx="125" cy="39" r="5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle cx="175" cy="39" r="5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="105" y="98" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" font-weight="600">Rocker Switch &amp; Battery Plate</text>
+  </g>
+
+  <!-- Active Laser Head + Glowing Cut Spark -->
+  <g transform="translate(935, 355)">
+    <circle cx="0" cy="0" r="28" fill="url(#laserGlow)"/>
+    <line x1="0" y1="-150" x2="0" y2="0" stroke="#fb7185" stroke-width="2.5" opacity="0.9"/>
+    <line x1="0" y1="-150" x2="0" y2="0" stroke="#ffffff" stroke-width="1" opacity="0.95"/>
+  </g>
+
+  <!-- Legend Strip -->
+  <g transform="translate(725, 512)" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">
+    <rect x="0" y="0" width="275" height="82" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <line x1="16" y1="26" x2="44" y2="26" stroke="#f97316" stroke-width="2.5"/>
+    <text x="54" y="30">Laser Outer Cut Path (0.1 mm kerf)</text>
+    <circle cx="30" cy="56" r="5" fill="#0b0f17" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="54" y="60">M3 Standoff &amp; Sensor Mounting Holes</text>
+  </g>
+</svg>
